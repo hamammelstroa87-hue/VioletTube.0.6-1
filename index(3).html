@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b1b">
+<title>VioletTube — смотреть вместе с мечтой</title>
+<style>
+:root{--bg:#0d0916;--panel:#171126;--panel2:#211832;--purple:#a56bff;--pink:#e879f9;--muted:#a99bbd;--white:#f8f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 0%,#32165a 0,transparent 34%),var(--bg);color:var(--white);font:14px Inter,system-ui,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 25%,#57269a 0,transparent 48%),#0d0916}
+.login-card{width:min(410px,100%);padding:34px;background:#171126ed;border:1px solid #6d43a1;border-radius:24px;text-align:center;box-shadow:0 25px 90px #0009}
+.brand{font-size:25px;font-weight:850;letter-spacing:-.8px;white-space:nowrap}.brand .v{color:#c59aff}.brand .tube{color:#fff}
+.login-logo{margin:28px auto 18px;width:72px;height:72px;border-radius:22px;background:linear-gradient(140deg,#d58cff,#7134d5);display:grid;place-items:center;font-size:30px;box-shadow:0 10px 35px #8b5cf677}
+.login-card h1{font-size:25px;margin:10px 0}.login-card p{color:var(--muted);line-height:1.6}
+.google{width:100%;margin-top:20px;padding:14px;border-radius:12px;background:#fff;color:#241b30;font-weight:750}.google b{color:#4285f4;font-size:19px;margin-right:10px}.google:disabled{opacity:.65;cursor:wait}
+.demo{margin-top:13px;background:transparent;color:#c9a7ff;text-decoration:underline}
+#authStatus{min-height:18px;font-size:12px;color:#d7c3f4;margin-top:12px}
+header{height:66px;display:flex;align-items:center;gap:25px;padding:0 28px;background:#100b1beF;border-bottom:1px solid #302143;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.search{display:flex;align-items:center;max-width:530px;flex:1;background:#211832;border:1px solid #38274f;border-radius:11px;padding:0 13px}.search span{color:#9e8bb7}.search input{width:100%;padding:11px;background:transparent;border:0;outline:0;color:white}.header-right{margin-left:auto;display:flex;align-items:center;gap:17px}.avatar{cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#d58cff,#7134d5);font-weight:800;overflow:hidden;background-size:cover;background-position:center}
+.shell{display:grid;grid-template-columns:205px minmax(0,1fr);max-width:1600px;margin:auto;min-height:calc(100vh - 66px)}
+aside{padding:24px 14px 18px 22px;border-right:1px solid #261b36;display:flex;flex-direction:column;gap:5px;min-height:calc(100vh - 66px);position:sticky;top:66px;height:calc(100vh - 66px)}
+.nav-label{color:#766987;text-transform:uppercase;font-size:10px;letter-spacing:1.4px;padding:14px 12px 7px}.nav{width:100%;text-align:left;background:transparent;color:#b8abc9;padding:11px 12px;border-radius:9px;display:flex;gap:12px;align-items:center}.nav .ico{width:17px;text-align:center;font-size:15px}.nav:hover,.nav.active{background:#302044;color:#fff}.nav.active{box-shadow:inset 2px 0 #c18bff}.logout{margin-top:auto}
+main{padding:24px 28px 50px;min-width:0}.hero{height:285px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(90deg,#090b1b 0%,#10152b88 46%,transparent 100%),linear-gradient(0deg,#0b0917aa,transparent 50%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400&q=85') center 43%/cover;box-shadow:0 15px 50px #0007;border:1px solid #3b2b50}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090814 0%,#100c1d99 48%,transparent 100%)}
+.hero-content{position:absolute;z-index:1;left:34px;top:30px;max-width:440px}.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#8b5cf633;border:1px solid #bd8cff55;color:#d9bdff;font-size:11px;font-weight:700}.hero h1{font-size:clamp(25px,3vw,38px);line-height:1.05;margin:17px 0 10px;letter-spacing:-1px}.hero p{color:#c9c1d5;line-height:1.5;max-width:360px;font-size:12px}.hero-actions{display:flex;gap:10px;margin-top:18px}.primary{background:linear-gradient(100deg,#c084fc,#8b5cf6);color:#160c23;padding:10px 18px;border-radius:9px;font-weight:800;box-shadow:0 5px 20px #9b5cff44}.secondary{background:#ffffff20;border:1px solid #ffffff30;padding:10px 14px;border-radius:9px}
+.section{margin-top:25px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section h2{font-size:17px;margin:0;font-weight:750}.see{background:transparent;color:#c9a8f5;font-size:11px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.movie{min-width:0;cursor:pointer}.poster{height:125px;border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(135deg,#18395c,#7b4ca8);display:flex;align-items:center;justify-content:center;font-size:40px;border:1px solid #ffffff12}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080611bb,transparent 70%)}.poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.poster .poster-title{position:absolute;left:11px;bottom:10px;font-weight:800;font-size:12px;text-shadow:0 2px 5px #000}.poster .duration{position:absolute;right:8px;bottom:8px;background:#080611cc;border-radius:4px;padding:3px 5px;font-size:9px}.poster.p2{background:linear-gradient(135deg,#143f3c,#b38a52)}.poster.p3{background:linear-gradient(135deg,#24304c,#8592a7)}.poster.p4{background:linear-gradient(135deg,#3b155c,#df8bca)}.poster.p8{background:linear-gradient(135deg,#1d194b,#7c4cbd)}
+.movie h3{font-size:12px;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{color:#9486a8;font-size:10px}.shorts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:14px}.short-card{cursor:pointer;min-width:0}.short-poster{aspect-ratio:9/16;max-height:330px;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,#32165a,#100b1b);border:1px solid #ffffff20;position:relative;display:grid;place-items:center;font-size:34px}.short-poster video,.short-poster img{width:100%;height:100%;object-fit:cover}.short-poster:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,#08061199,transparent 55%);pointer-events:none}.short-title{font-weight:750;font-size:12px;margin:8px 2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.short-watch{width:min(390px,100%);margin:0 auto}.short-watch video{display:block;width:100%;aspect-ratio:9/16;max-height:75vh;object-fit:contain;background:#05030a;border-radius:14px}.format-select{width:100%;padding:11px;border:1px solid #49345f;border-radius:9px;background:#211832;color:#fff}
+.watch{background:#171126;border:1px solid #39264e;padding:18px;border-radius:15px}.watch video{width:100%;aspect-ratio:16/9;max-height:65vh;background:#05030a;border-radius:10px}.screen{aspect-ratio:16/9;background:radial-gradient(circle,#38205b,#05030a 70%);display:grid;place-items:center;border-radius:10px;font-size:52px;color:#d8b7ff}.watch h2{font-size:19px}.watch p{color:var(--muted)}.watch-actions{display:flex;gap:10px;flex-wrap:wrap}.watch-actions button{background:#302044;padding:9px 13px;border-radius:9px}.delete-video{background:#6b203e!important;color:#fff!important;padding:7px 10px;border-radius:8px;font-size:11px;margin-top:8px}.delete-video:hover{background:#92284f!important}.watch textarea{width:100%;background:#211832;border:1px solid #49345f;border-radius:9px;color:white;padding:10px;margin:8px 0}
+.profile-page{color:#f7f5fb;padding:8px 0 30px}.profile-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 28px}.profile-account{border:0;border-radius:28px;background:#1d3043;color:#f5f7fb;padding:13px 20px;font-size:17px;font-weight:750}.profile-identity{display:flex;align-items:center;gap:18px;margin:0 0 20px}.profile-large-avatar{width:112px;height:112px;flex:0 0 112px;border-radius:50%;background:linear-gradient(140deg,#d58cff,#7134d5);background-size:cover;background-position:center;display:grid;place-items:center;font-size:42px;font-weight:800;overflow:hidden}.profile-name{font-size:clamp(25px,5vw,38px);font-weight:850;line-height:1.15;overflow-wrap:anywhere}.profile-handle{font-size:17px;color:#aab8ca;margin-top:8px;font-weight:700}.profile-channel{width:100%;border:0;border-radius:40px;padding:15px;background:#c7e4fb;color:#071522;font-size:19px;font-weight:850;margin:0 0 24px}.profile-section{margin:0 0 30px}.profile-section h2{font-size:25px;margin:0 0 17px}
+.dialog{position:fixed;inset:0;z-index:60;background:#05030acc;display:grid;place-items:center;padding:18px}.dialog-card{width:min(440px,100%);background:#171126;border:1px solid #6d43a1;border-radius:18px;padding:20px;box-shadow:0 20px 70px #000b}.dialog-card h2{margin:0 0 16px}.dialog-card label{display:block;color:#cbb9df;margin:12px 0 6px}.dialog-card input{width:100%;padding:11px;border:1px solid #49345f;border-radius:9px;background:#211832;color:#fff}.dialog-card video{width:100%;max-height:210px;margin-top:12px;border-radius:10px;background:#05030a}.dialog-actions{display:flex;gap:10px;margin-top:16px}.dialog-actions button{padding:10px 14px;border-radius:9px;background:#302044}.note{font-size:11px;color:#a99bbd;line-height:1.5}.mobile-bottom{display:none}
+@media(max-width:900px){.shell{grid-template-columns:68px 1fr}aside{padding:18px 9px;align-items:center}.nav{justify-content:center;padding:12px 0}.nav .txt,.nav-label{display:none}main{padding:20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{height:260px}}
+@media(max-width:560px){header{height:58px;padding:0 13px;gap:12px}.brand{font-size:20px}.search{padding:0 8px}.search input{font-size:12px;padding:9px 7px}.shell{grid-template-columns:1fr}.shell aside{display:none!important}main{padding:14px 13px 90px}.hero{height:250px;background-position:60% center}.hero-content{left:18px;top:20px;max-width:75%}.hero h1{font-size:25px}.hero p{font-size:11px}.cards{gap:12px}.poster{height:105px}.mobile-bottom{position:fixed;z-index:30;left:0;right:0;bottom:0;height:64px;background:#0b0b0b;display:flex;align-items:center;justify-content:space-around;border-top:1px solid #28202f}.mobile-bottom button{width:54px;height:54px;background:transparent;font-size:25px}.profile-large-avatar{width:92px;height:92px;flex-basis:92px}}
+
+/* Fullscreen Shorts player */
+.watch.short-watch{position:fixed!important;inset:0!important;z-index:100!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important;overflow:hidden!important}
+.watch.short-watch>.short-watch{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important}
+.watch.short-watch video{width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;background:#000!important}
+.watch.short-watch h2,.watch.short-watch p,.watch.short-watch .watch-actions{position:absolute!important;z-index:2!important;left:16px!important;right:16px!important;margin:0!important}
+.watch.short-watch h2{bottom:112px!important;font-size:19px!important;text-shadow:0 2px 8px #000}
+.watch.short-watch p{bottom:82px!important;color:#fff!important;text-shadow:0 2px 8px #000}
+.watch.short-watch .watch-actions{bottom:18px!important;display:flex!important;flex-wrap:wrap!important;gap:8px}
+.watch.short-watch .watch-actions button{background:#241536dd!important;color:#fff!important;border:1px solid #ffffff35}
+
+
+
+</style>
+</head>
+<body>
+
+
+<section class="login" id="login"><div class="login-card">
+  <div class="brand"><span class="v">Violet</span><span class="tube">Tube</span></div>
+  <div class="login-logo">▶</div><h1>Твой мир видео</h1>
+  <p>Фильмы, мультфильмы и любимые видео — всё в одном месте.</p>
+  <button class="google" id="google"><b>G</b> Продолжить через Google</button>
+  <button class="demo" id="demo">Посмотреть демо</button>
+  <p id="authStatus" role="status" aria-live="polite"></p>
+  <p style="font-size:11px;margin-top:12px">Вход защищён Supabase Authentication.</p>
+</div></section>
+
+<div id="app" class="hidden">
+<header><div class="brand"><span class="v">Violet</span><span class="tube">Tube</span></div><label class="search"><span>⌕</span><input id="query" placeholder="Поиск видео и авторов..."></label><div class="header-right"><div class="avatar" id="avatar">V</div></div></header>
+<div class="shell">
+<aside>
+<button class="nav active" id="navHome"><span class="ico">⌂</span><span class="txt">Главная</span></button>
+<button class="nav" id="navUpload"><span class="ico">＋</span><span class="txt">Добавить видео</span></button>
+ <button class="nav" id="navShorts"><span class="ico">▣</span><span class="txt">Шортсы</span></button>
+<div class="nav-label">Моя библиотека</div><button class="nav" id="navProfile"><span class="ico">◉</span><span class="txt">Мой профиль</span></button>
+<button class="nav logout" id="logout"><span class="ico">⇥</span><span class="txt">Выйти</span></button>
+</aside>
+<main>
+<div id="home">
+<section class="hero"><div class="hero-content"><span class="tag">✦ СЕЙЧАС В ТРЕНДЕ</span><h1>Приключение<br>за пределами мира</h1><p>Открой удивительные истории, отправляйся в путешествие и найди своё следующее любимое видео.</p><div class="hero-actions"><button class="primary" id="heroPlay">▶ Смотреть</button><button class="secondary" id="heroInfo">＋ В список</button></div></div></section>
+<section class="section"><div class="section-head"><h2>Видео VioletTube</h2><button class="see" id="refreshVideos">Обновить ↻</button></div><div class="cards" id="videoCards"></div></section>
+ <section class="section"><div class="section-head"><h2>⚡ Шортсы</h2><button class="see" id="allShorts">Смотреть все →</button></div><div class="shorts-grid" id="shortCards"></div></section>
+</div>
+<div id="watch" class="hidden"></div><div id="profilePage" class="profile-page hidden"></div>
+</main></div>
+<div class="dialog hidden" id="uploadDialog" role="dialog" aria-modal="true"><div class="dialog-card">
+<h2>Опубликовать видео</h2><label for="videoTitle">Название видео</label><input id="videoTitle" maxlength="100" placeholder="Название">
+<label for="videoDescription">Описание</label><input id="videoDescription" maxlength="500" placeholder="Расскажи о видео">
+ <label for="videoFormat">Формат публикации</label><select id="videoFormat" class="format-select"><option value="normal">Обычное видео · 16:9</option><option value="short">Шортс · вертикально 9:16</option></select>
+<label for="videoFile">Видеофайл</label><input id="videoFile" type="file" accept="video/*">
+<label for="thumbnailFile">Обложка видео (необязательно)</label><input id="thumbnailFile" type="file" accept="image/*">
+<img id="thumbnailPreview" class="hidden" alt="Предпросмотр обложки" style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:#100b1b">
+<video id="videoPreview" class="hidden" controls playsinline></video>
+<p class="note">Видео загрузится в Supabase Storage, затем появится в общей ленте VioletTube.</p>
+<div class="dialog-actions"><button id="cancelUpload">Отмена</button><button class="primary" id="saveUpload">Опубликовать</button></div><p class="note" id="uploadStatus" role="status"></p>
+</div></div>
+<div class="dialog hidden" id="editDialog" role="dialog" aria-modal="true"><div class="dialog-card">
+<h2>Изменить профиль</h2><label for="editName">Имя</label><input id="editName" maxlength="60"><label for="editNick">Никнейм</label><input id="editNick"><label for="editPhoto">Аватарка (необязательно)</label><input id="editPhoto" type="file" accept="image/*">
+<p class="note">Изображение до 5 МБ. Оно сохранится в Supabase Storage.</p>
+<div class="dialog-actions"><button id="cancelEdit">Отмена</button><button class="primary" id="saveEdit">Сохранить</button></div><p class="note" id="editStatus"></p>
+</div></div>
+<nav class="mobile-bottom"><button id="mobileHome" aria-label="Главная">⌂</button><button id="mobileShorts" aria-label="Шортсы">▣</button><button id="mobileCreate" aria-label="Добавить видео">＋</button><button id="mobileProfile" aria-label="Профиль">◉</button></nav>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://wxiwmpelyeayrertftiy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TldhuSUB0ROMuSRQNLv1uw_r1CuIQep";
+const VIDEO_BUCKET = "videos";
+const AVATAR_BUCKET = "avatars";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const $ = s => document.querySelector(s);
+let currentUser = null, demoMode = false, videos = [], previewUrl = null, thumbnailPreviewUrl = null;
+let profileAvatarUrl = "";
+
+const demoVideos = [
+ {id:"demo1",title:"Тайна затерянного мира",description:"Приключения • 2026",emoji:"🌌",cls:"",video_url:""},
+ {id:"demo2",title:"Легенда изумрудного леса",description:"Фэнтези • 2026",emoji:"🌲",cls:"p2",video_url:""},
+ {id:"demo3",title:"Последний страж",description:"Фантастика • 2025",emoji:"🛡️",cls:"p3",video_url:""},
+ {id:"demo4",title:"Магия далёких звёзд",description:"Мультфильм • 2026",emoji:"✨",cls:"p4",video_url:""}
+];
+
+function status(message,error=false){
+  $("#authStatus").textContent=message;
+  $("#authStatus").style.color=error?"#ff9bba":"#d7c3f4";
+}
+function esc(s=""){
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function userName(){
+  return currentUser?.user_metadata?.display_name||
+    currentUser?.user_metadata?.full_name||
+    currentUser?.email?.split("@")[0]||"Пользователь";
+}
+function userPhoto(){
+  return profileAvatarUrl||
+    currentUser?.user_metadata?.avatar_url||
+    currentUser?.user_metadata?.picture||"";
+}
+function setAvatar(){
+  const name=userName(),photo=userPhoto();
+  $("#avatar").textContent=photo?"":name[0].toUpperCase();
+  $("#avatar").style.backgroundImage=photo?`url("${photo}")`:"";
+}
+async function loadSavedProfile(){
+  if(!currentUser||demoMode)return;
+  try{
+    const {data,error}=await supabase.from("profiles")
+      .select("avatar_url").eq("id",currentUser.id).maybeSingle();
+    if(error)throw error;
+    profileAvatarUrl=data?.avatar_url||"";
+    setAvatar();
+  }catch(e){
+    console.error("Ошибка загрузки аватарки из profiles:",e);
+  }
+}
+function enter(user,isDemo=false){
+  currentUser=user;demoMode=isDemo;
+  profileAvatarUrl="";
+  $("#login").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  setAvatar();
+  if(!isDemo)loadSavedProfile();
+  loadVideos();
+}
+function showLogin(){
+  $("#app").classList.add("hidden");
+  $("#login").classList.remove("hidden");
+  currentUser=null;demoMode=false;profileAvatarUrl="";
+}
+function showHome(){
+  $("#profilePage").classList.add("hidden");
+  $("#watch").classList.add("hidden");
+  $("#home").classList.remove("hidden");
+  document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
+  $("#navHome").classList.add("active");
+}
+function isShort(v){return v.video_type === "short" || String(v.description||"").startsWith("#SHORTS ")}
+function cleanDescription(v){return String(v.description||"").replace(/^#SHORTS /,"")}
+function renderShorts(){
+  const list=videos.filter(isShort);
+  $("#shortCards").innerHTML=list.length?list.slice(0,8).map((v,i)=>`<article class="short-card" data-short="${i}"><div class="short-poster">${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="Обложка ${esc(v.title)}">`:v.video_url?`<video src="${esc(v.video_url)}#t=0.1" muted playsinline preload="metadata"></video>`:"⚡"}</div><div class="short-title">${esc(v.title)}</div><div class="meta">${esc(cleanDescription(v)||"Шортс")}</div></article>`).join(""):'<p class="note">Пока нет шортсов. Опубликуй первое вертикальное видео 9:16!</p>';
+  document.querySelectorAll(".short-card").forEach(el=>el.onclick=()=>openShorts(list,Number(el.dataset.short)));
+}
+function renderVideoList(source){
+  const list=(source||[]).filter(v=>!isShort(v));
+  $("#videoCards").innerHTML=list.length?list.map((v,i)=>`<article class="movie" data-index="${i}"><div class="poster ${v.cls||""}">${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="Обложка ${esc(v.title)}">`:`<span>${esc(v.emoji||"🎬")}</span>`}<b class="poster-title">${esc(v.title)}</b><small class="duration">Видео</small></div><h3>${esc(v.title)}</h3><div class="meta">${esc(cleanDescription(v)||"VioletTube")}</div></article>`).join(""):'<p class="note">Обычных видео пока нет.</p>';
+  document.querySelectorAll(".movie").forEach(el=>el.onclick=()=>openVideo(list[Number(el.dataset.index)]));
+}
+function renderVideos(){
+  renderVideoList(videos.length?videos:demoVideos);
+  renderShorts();
+}
+function openShorts(list,index=0){
+  if(!list.length)return;
+  const v=list[index];
+  $("#home").classList.add("hidden");$("#profilePage").classList.add("hidden");$("#watch").classList.remove("hidden");
+  const canDeleteShort=!!currentUser&&!demoMode&&v.user_id===currentUser.id;
+  $("#watch").innerHTML=`<div class="watch short-watch"><div class="short-watch"><video src="${esc(v.video_url||"")}" ${v.thumbnail_url?`poster="${esc(v.thumbnail_url)}"`:""} controls autoplay playsinline></video></div><h2>${esc(v.title)}</h2><p>${esc(cleanDescription(v)||"Шортс VioletTube")}</p><div class="watch-actions"><button id="likeButton" type="button">♡ Загрузка…</button><button id="backButton">← Назад</button>${index>0?'<button id="prevShort">↑ Предыдущий</button>':""}${index<list.length-1?'<button id="nextShort">↓ Следующий</button>':""}${canDeleteShort?'<button id="deleteShort" class="delete-video" type="button">🗑 Удалить шортс</button>':""}</div></div>`;
+  $("#backButton").onclick=showHome;
+  if(canDeleteShort)$("#deleteShort").onclick=()=>deleteShort(v);
+  setupLikeButton(v);
+  if($("#prevShort"))$("#prevShort").onclick=()=>openShorts(list,index-1);
+  if($("#nextShort"))$("#nextShort").onclick=()=>openShorts(list,index+1);
+}
+function storagePathFromPublicUrl(bucket,url){
+  if(!url)return null;
+  try{
+    const marker=`/storage/v1/object/public/${bucket}/`;
+    const at=url.indexOf(marker);
+    return at<0?null:decodeURIComponent(url.slice(at+marker.length).split("?")[0]);
+  }catch{return null}
+}
+async function deleteVideoFromSupabase(video){
+  // Сначала удаляем запись из таблицы videos только для текущего владельца.
+  const {error}=await supabase.from("videos").delete()
+    .eq("id",video.id).eq("user_id",currentUser.id);
+  if(error)throw error;
+
+  // Затем удаляем видеофайл и обложку из Storage.
+  const paths=[
+    storagePathFromPublicUrl(VIDEO_BUCKET,video.video_url),
+    storagePathFromPublicUrl(VIDEO_BUCKET,video.thumbnail_url)
+  ].filter(Boolean);
+  let storageWarning="";
+  if(paths.length){
+    const {error:storageError}=await supabase.storage.from(VIDEO_BUCKET).remove(paths);
+    if(storageError){
+      console.warn("Запись удалена из videos, но файлы Storage остались:",storageError.message);
+      storageWarning=" Запись удалена, но файл или обложка могли остаться в Storage: "+storageError.message;
+    }
+  }
+  videos=videos.filter(item=>item.id!==video.id);
+  renderVideos();
+  showHome();
+  return storageWarning;
+}
+async function deleteVideo(video){
+  if(!currentUser||demoMode||video.user_id!==currentUser.id){
+    alert("Можно удалять только свои видео.");return;
+  }
+  if(!confirm("Удалить это видео и его обложку из Supabase? Это действие нельзя отменить."))return;
+  const button=$("#deleteVideo");
+  if(button){button.disabled=true;button.textContent="Удаляем…";}
+  try{
+    const warning=await deleteVideoFromSupabase(video);
+    alert("Видео удалено."+warning);
+  }catch(e){
+    console.error("Удаление видео:",e);
+    alert("Не удалось удалить видео из Supabase: "+e.message+". Проверь DELETE-политики RLS и Storage.");
+    if(button){button.disabled=false;button.textContent="🗑 Удалить видео";}
+  }
+}
+async function deleteShort(video){
+  if(!currentUser||demoMode||video.user_id!==currentUser.id){
+    alert("Можно удалять только свои шортсы.");return;
+  }
+  if(!confirm("Удалить этот шортс и его обложку из Supabase? Это действие нельзя отменить."))return;
+  const button=$("#deleteShort");
+  if(button){button.disabled=true;button.textContent="Удаляем…";}
+  try{
+    const warning=await deleteVideoFromSupabase(video);
+    alert("Шортс удалён."+warning);
+  }catch(e){
+    console.error("Удаление шортса:",e);
+    alert("Не удалось удалить шортс из Supabase: "+e.message+". Проверь DELETE-политики RLS и Storage.");
+    if(button){button.disabled=false;button.textContent="🗑 Удалить шортс";}
+  }
+}
+
+async function loadVideos(){
+  try{
+    const {data,error}=await supabase.from("videos")
+      .select("id,user_id,title,description,video_url,thumbnail_url,video_type,created_at")
+      .order("created_at",{ascending:false}).limit(60);
+    if(error)throw error;
+    videos=(data||[]).map(v=>({...v,emoji:"🎬",cls:"p8"}));
+    renderVideos();
+  }catch(e){
+    console.error("Supabase videos:",e);videos=[];renderVideos();
+    if(!demoMode)console.warn("Проверь таблицу videos и RLS:",e.message);
+  }
+}
+async function openVideo(v){
+  $("#home").classList.add("hidden");
+  $("#profilePage").classList.add("hidden");
+  $("#watch").classList.remove("hidden");
+  const source=v.video_url||"";
+  $("#watch").innerHTML=`<div class="watch">${source?`<video src="${esc(source)}" ${v.thumbnail_url?`poster="${esc(v.thumbnail_url)}"`:""} controls playsinline preload="metadata"></video>`:`<div class="screen">▶</div>`}
+  <h2>${esc(v.title)}</h2><p>${esc(cleanDescription(v)||"Видео VioletTube")}</p><div class="watch-actions"><button id="likeButton" type="button">♡ Загрузка…</button><button id="backButton">← Назад</button>${currentUser&&!demoMode&&v.user_id===currentUser.id?'<button id="deleteVideo" class="delete-video" type="button">🗑 Удалить видео</button>':""}</div>
+  <section class="section"><h2>Комментарии</h2><div id="commentsList" class="note">Загружаем комментарии…</div>
+  <textarea id="commentText" rows="3" placeholder="Напиши комментарий…"></textarea><button class="primary" id="sendComment">Отправить</button><p class="note" id="commentStatus"></p></section></div>`;
+  $("#backButton").onclick=showHome;
+  if($("#deleteVideo"))$("#deleteVideo").onclick=()=>deleteVideo(v);
+  setupLikeButton(v);loadComments(v.id);$("#sendComment").onclick=()=>sendComment(v.id);
+}
+async function setupLikeButton(video){
+  const button=$("#likeButton");
+  if(!button)return;
+  if(!video?.id||String(video.id).startsWith("demo")){
+    button.textContent="♡ 0 · Войдите, чтобы ставить лайки";button.disabled=true;return;
+  }
+  if(!currentUser||demoMode){button.textContent="♡ Войдите, чтобы поставить лайк";button.disabled=true;return;}
+  button.disabled=true;
+  try{
+    const {data,error}=await supabase.from("video_likes").select("user_id").eq("video_id",video.id);
+    if(error)throw error;
+    const rows=data||[],liked=rows.some(row=>row.user_id===currentUser.id);
+    button.textContent=`${liked?"♥":"♡"} ${rows.length} · ${liked?"Нравится":"Нравится"}`;
+    button.dataset.liked=liked?"1":"0";
+    button.disabled=false;
+    button.onclick=async()=>{
+      if(button.disabled)return;
+      button.disabled=true;
+      try{
+        if(button.dataset.liked==="1"){
+          const {error:deleteError}=await supabase.from("video_likes").delete().eq("video_id",video.id).eq("user_id",currentUser.id);
+          if(deleteError)throw deleteError;
+        }else{
+          const {error:insertError}=await supabase.from("video_likes").insert({video_id:video.id,user_id:currentUser.id});
+          if(insertError)throw insertError;
+        }
+        await setupLikeButton(video);
+      }catch(e){alert("Не удалось изменить лайк: "+e.message);button.disabled=false;}
+    };
+  }catch(e){
+    console.error("Ошибка загрузки лайков:",e);
+    button.textContent="♡ Ошибка лайков";button.disabled=true;
+  }
+}
+async function loadComments(videoId){
+  const box=$("#commentsList");
+  if(String(videoId).startsWith("demo")){box.textContent="Комментарии появятся у опубликованных видео.";return}
+  try{
+    const {data,error}=await supabase.from("comments")
+      .select("id,user_id,content,created_at").eq("video_id",videoId)
+      .order("created_at",{ascending:true}).limit(100);
+    if(error)throw error;
+    box.innerHTML=data?.length?data.map(c=>`<p><b>${esc(c.user_id===currentUser?.id?"Ты":"Пользователь")}</b>: ${esc(c.content)}</p>`).join(""):"Пока нет комментариев.";
+  }catch(e){box.textContent="Не удалось загрузить комментарии: "+e.message}
+}
+async function sendComment(videoId){
+  const content=$("#commentText").value.trim(),out=$("#commentStatus");
+  if(!currentUser||demoMode){out.textContent="Войди через Google, чтобы комментировать.";return}
+  if(!content)return;
+  try{
+    const {error}=await supabase.from("comments").insert({video_id:videoId,user_id:currentUser.id,content});
+    if(error)throw error;
+    $("#commentText").value="";out.textContent="Комментарий опубликован.";loadComments(videoId);
+  }catch(e){out.textContent="Ошибка комментария: "+e.message}
+}
+
+$("#google").onclick=async()=>{
+  const b=$("#google");b.disabled=true;status("Открываем Google через Supabase…");
+  try{
+    const {error}=await supabase.auth.signInWithOAuth({
+      provider:"google",
+      options:{
+        redirectTo:window.location.origin+window.location.pathname,
+        queryParams:{prompt:"select_account"}
+      }
+    });
+    if(error)throw error;
+  }catch(e){console.error(e);status("Ошибка Google-входа: "+e.message,true);b.disabled=false}
+};
+$("#demo").onclick=()=>enter(null,true);
+$("#logout").onclick=async()=>{
+  try{if(!demoMode)await supabase.auth.signOut();showLogin()}
+  catch(e){alert(e.message)}
+};
+$("#refreshVideos").onclick=loadVideos;
+$("#allShorts").onclick=()=>{const shorts=videos.filter(isShort);if(shorts.length)openShorts(shorts,0);else alert("Пока нет шортсов. Опубликуй видео в формате 9:16.");};
+$("#navShorts").onclick=$("#mobileShorts").onclick=()=>{showHome();const shorts=videos.filter(isShort);if(shorts.length)openShorts(shorts,0);else alert("Пока нет шортсов. Опубликуй видео в формате 9:16.");};
+$("#query").oninput=()=>{
+  const q=$("#query").value.toLowerCase().trim();
+  const all=videos.length?videos:demoVideos;
+  const filtered=all.filter(v=>(v.title+" "+(v.description||"")).toLowerCase().includes(q));
+  renderVideoList(filtered);
+  $("#home").classList.remove("hidden");$("#watch").classList.add("hidden");$("#profilePage").classList.add("hidden");
+};
+$("#heroPlay").onclick=()=>openVideo((videos.length?videos:demoVideos)[0]);
+$("#heroInfo").onclick=e=>e.currentTarget.textContent="✓ В списке";
+
+function openUpload(){
+  if(!currentUser||demoMode){alert("Чтобы публиковать видео, войди через Google.");return}
+  $("#uploadDialog").classList.remove("hidden");
+}
+$("#navUpload").onclick=openUpload;$("#mobileCreate").onclick=openUpload;
+$("#cancelUpload").onclick=()=>{
+  $("#uploadDialog").classList.add("hidden");
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=null;$("#videoPreview").removeAttribute("src");$("#videoFormat").value="normal";
+  if(thumbnailPreviewUrl)URL.revokeObjectURL(thumbnailPreviewUrl);thumbnailPreviewUrl=null;
+  $("#thumbnailPreview").removeAttribute("src");$("#thumbnailPreview").classList.add("hidden");$("#thumbnailFile").value="";
+  $("#videoPreview").classList.add("hidden");$("#videoFile").value="";
+};
+$("#videoFile").onchange=()=>{
+  const f=$("#videoFile").files[0];if(!f)return;
+  if(!f.type.startsWith("video/")){alert("Выбери видеофайл.");$("#videoFile").value="";return}
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=URL.createObjectURL(f);$("#videoPreview").src=previewUrl;
+  $("#videoPreview").classList.remove("hidden");
+};
+$("#thumbnailFile").onchange=()=>{
+  const imageFile=$("#thumbnailFile").files[0];
+  if(!imageFile)return;
+  if(!imageFile.type.startsWith("image/")){alert("Выбери изображение для обложки.");$("#thumbnailFile").value="";return}
+  if(imageFile.size>5*1024*1024){alert("Обложка должна быть не больше 5 МБ.");$("#thumbnailFile").value="";return}
+  if(thumbnailPreviewUrl)URL.revokeObjectURL(thumbnailPreviewUrl);
+  thumbnailPreviewUrl=URL.createObjectURL(imageFile);
+  $("#thumbnailPreview").src=thumbnailPreviewUrl;
+  $("#thumbnailPreview").classList.remove("hidden");
+};
+
+$("#saveUpload").onclick=async()=>{
+  const file=$("#videoFile").files[0];
+  const title=$("#videoTitle").value.trim()||file?.name.replace(/\.[^.]+$/,"");
+  const rawDescription=$("#videoDescription").value.trim();
+   const isShortUpload=$("#videoFormat").value==="short";
+   const description=(isShortUpload?"#SHORTS ":"")+rawDescription;
+  const out=$("#uploadStatus"),btn=$("#saveUpload");
+  if(!file){out.textContent="Сначала выбери видеофайл.";return}
+  if(!currentUser||demoMode){out.textContent="Нужно войти через Google.";return}
+  btn.disabled=true;out.textContent="Загружаем видео…";
+  try{
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const path=`${currentUser.id}/${Date.now()}_${safeName}`;
+    const {error:uploadError}=await supabase.storage.from(VIDEO_BUCKET)
+      .upload(path,file,{contentType:file.type,upsert:false});
+    if(uploadError)throw uploadError;
+    const {data:urlData}=supabase.storage.from(VIDEO_BUCKET).getPublicUrl(path);
+    let thumbnailUrl=null;
+    const thumbnailFile=$("#thumbnailFile").files[0];
+    if(thumbnailFile){
+      out.textContent="Загружаем обложку…";
+      const imageExt=(thumbnailFile.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+      const thumbnailPath=`${currentUser.id}/thumbnails/${Date.now()}_${Math.random().toString(36).slice(2)}.${imageExt}`;
+      const {error:thumbnailError}=await supabase.storage.from(VIDEO_BUCKET)
+        .upload(thumbnailPath,thumbnailFile,{contentType:thumbnailFile.type,upsert:false});
+      if(thumbnailError)throw thumbnailError;
+      thumbnailUrl=supabase.storage.from(VIDEO_BUCKET).getPublicUrl(thumbnailPath).data.publicUrl;
+    }
+    const {error:insertError}=await supabase.from("videos").insert({
+      user_id:currentUser.id,title,description,video_type:isShortUpload?"short":"normal",video_url:urlData.publicUrl,thumbnail_url:thumbnailUrl
+    });
+    if(insertError)throw insertError;
+    $("#uploadDialog").classList.add("hidden");$("#videoTitle").value="";
+    $("#videoDescription").value="";$("#videoFile").value="";$("#thumbnailFile").value="";$("#videoFormat").value="normal";
+    $("#videoPreview").classList.add("hidden");$("#thumbnailPreview").classList.add("hidden");$("#thumbnailPreview").removeAttribute("src");
+    if(thumbnailPreviewUrl)URL.revokeObjectURL(thumbnailPreviewUrl);thumbnailPreviewUrl=null;await loadVideos();showHome();
+  }catch(e){console.error(e);out.textContent="Не удалось опубликовать: "+e.message}
+  finally{btn.disabled=false}
+};
+
+async function showProfile(){
+  $("#home").classList.add("hidden");$("#watch").classList.add("hidden");
+  const page=$("#profilePage");page.classList.remove("hidden");
+  if(currentUser&&!demoMode)await loadSavedProfile();
+  const name=userName();
+  const nick=localStorage.getItem("vt_nick_"+(currentUser?.id||"demo"))||
+    ("@"+(currentUser?.email?.split("@")[0]||"violet_user"));
+  const photo=userPhoto();
+  page.innerHTML=`<div class="profile-top"><button class="profile-account">Мой аккаунт</button><button class="secondary" id="profileLogout">Выйти</button></div>
+  <div class="profile-identity"><div class="profile-large-avatar" id="largeAvatar">${photo?"":esc(name[0]||"V")}</div>
+  <div><div class="profile-name">${esc(name)}</div><div class="profile-handle">${esc(nick)}</div></div></div>
+  <button class="profile-channel" id="editProfile">Изменить профиль</button>
+  <section class="profile-section"><h2>Мои видео</h2><div class="cards" id="myVideoCards"></div></section>`;
+  if(photo)$("#largeAvatar").style.backgroundImage=`url("${photo}")`;
+  const mine=videos.filter(v=>currentUser&&!demoMode&&v.user_id===currentUser.id);
+  $("#myVideoCards").innerHTML=mine.length?mine.map((v,i)=>`<article class="movie" data-mine="${i}"><div class="poster">${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="">`:"🎬"}<b class="poster-title">${esc(v.title)}</b></div><h3>${esc(v.title)}</h3><div class="meta">${isShort(v)?"Шортс":"Видео"}</div></article>`).join(""):'<p class="note">Ты ещё не опубликовал видео.</p>';
+  document.querySelectorAll("[data-mine]").forEach(el=>el.onclick=()=>isShort(mine[Number(el.dataset.mine)])?openShorts(mine.filter(isShort),mine.filter(isShort).findIndex(v=>v.id===mine[Number(el.dataset.mine)].id)):openVideo(mine[Number(el.dataset.mine)]));
+  $("#profileLogout").onclick=$("#logout").onclick;
+  $("#editProfile").onclick=()=>{
+    $("#editName").value=userName();
+    $("#editNick").value=localStorage.getItem("vt_nick_"+currentUser.id)||"";
+    $("#editPhoto").value="";
+    $("#editStatus").textContent="";
+    $("#editDialog").classList.remove("hidden");
+  };
+}
+$("#navProfile").onclick=showProfile;$("#avatar").onclick=showProfile;
+$("#mobileProfile").onclick=showProfile;$("#mobileHome").onclick=showHome;
+$("#cancelEdit").onclick=()=>$("#editDialog").classList.add("hidden");
+
+$("#saveEdit").onclick=async()=>{
+  const name=$("#editName").value.trim();
+  const nick=$("#editNick").value.trim().replace(/^@/,"");
+  const file=$("#editPhoto").files[0];
+  const out=$("#editStatus"),btn=$("#saveEdit");
+
+  if(!name||nick.length<3){
+    out.textContent="Укажи имя и никнейм минимум из 3 символов.";return;
+  }
+  if(!currentUser||demoMode){out.textContent="Войди через Google.";return}
+  if(file&&!file.type.startsWith("image/")){
+    out.textContent="Выбери файл изображения.";return;
+  }
+  if(file&&file.size>5*1024*1024){
+    out.textContent="Максимальный размер аватарки — 5 МБ.";return;
+  }
+
+  btn.disabled=true;out.textContent="Сохраняем профиль…";
+  try{
+    const {error:authError}=await supabase.auth.updateUser({data:{display_name:name}});
+    if(authError)throw authError;
+    currentUser=(await supabase.auth.getUser()).data.user;
+
+    let avatarUrl=profileAvatarUrl;
+
+    if(file){
+      out.textContent="Загружаем аватарку…";
+      const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+      const path=`${currentUser.id}/${Date.now()}.${ext}`;
+      const {error:uploadError}=await supabase.storage.from(AVATAR_BUCKET)
+        .upload(path,file,{contentType:file.type,upsert:false});
+      if(uploadError)throw uploadError;
+
+      const {data:urlData}=supabase.storage.from(AVATAR_BUCKET).getPublicUrl(path);
+      avatarUrl=urlData.publicUrl;
+    }
+
+    out.textContent="Сохраняем ссылку в profiles…";
+    const {error:profileError}=await supabase.from("profiles").upsert({
+      id:currentUser.id,
+      avatar_url:avatarUrl
+    },{onConflict:"id"});
+    if(profileError)throw profileError;
+
+    profileAvatarUrl=avatarUrl;
+    localStorage.setItem("vt_nick_"+currentUser.id,"@"+nick);
+    setAvatar();
+    $("#editPhoto").value="";
+    $("#editDialog").classList.add("hidden");
+    await showProfile();
+  }catch(e){
+    console.error("Сохранение профиля:",e);
+    out.textContent="Ошибка: "+e.message;
+  }finally{btn.disabled=false}
+};
+
+$("#navHome").onclick=showHome;
+
+supabase.auth.onAuthStateChange((event,session)=>{
+  if(session?.user){
+    currentUser=session.user;demoMode=false;
+    $("#login").classList.add("hidden");$("#app").classList.remove("hidden");
+    setAvatar();
+    // Не выполняем запросы к Supabase прямо внутри auth callback.
+    Promise.resolve().then(()=>{loadSavedProfile();loadVideos()});
+  }else if(!demoMode){
+    currentUser=null;profileAvatarUrl="";showLogin();
+  }
+});
+
+(async()=>{
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error){console.error(error);status("Ошибка Supabase: "+error.message,true);return}
+  if(session?.user)enter(session.user,false);
+})();
+</script>
+</body>
+</html>
